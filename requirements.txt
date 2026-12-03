@@ -4,3 +4,5 @@ mysql-connector-python
 Pillow
 numpy
 opencv-python
+python-dotenv
+gunicorn
