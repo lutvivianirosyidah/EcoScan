@@ -38,24 +38,16 @@ app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
 
 
-
 # ==========================================
-# 2. KONEKSI DATABASE MYSQL TIDB CLOUD
+# 2. KONEKSI DATABASE MYSQL LARAGON
 # ==========================================
-
-from dotenv import load_dotenv
-
-load_dotenv()
 
 DB_CONFIG = {
-    "host": os.getenv("DB_HOST"),
-    "port": int(os.getenv("DB_PORT", "4000")),
-    "user": os.getenv("DB_USER"),
-    "password": os.getenv("DB_PASSWORD"),
-    "database": os.getenv("DB_NAME", "db_ecoscan"),
-    "ssl_ca": os.path.join(BASE_DIR, "certs", "ca.pem"),
-    "ssl_verify_cert": True,
-    "ssl_verify_identity": True
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "root",
+    "password": "",
+    "database": "db_ecoscan"
 }
 
 
@@ -93,7 +85,7 @@ def simpan_riwayat(nama_file, kategori, skor_prediksi):
         if koneksi and koneksi.is_connected():
             koneksi.rollback()
 
-        app.logger.exception("Gagal menyimpan riwayat TiDB")
+        app.logger.exception("Gagal menyimpan riwayat MySQL")
         raise
 
     finally:
